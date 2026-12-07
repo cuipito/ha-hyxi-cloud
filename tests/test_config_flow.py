@@ -931,6 +931,7 @@ def test_save_energy_manager_input_with_battery_override(mock_ha_environment):
     user_input = {
         config_flow_mod.CONF_EM_P1_ENTITY: "sensor.p1",
         config_flow_mod.CONF_EM_EXTRA_PV_ENTITIES: ["sensor.solaredge_power"],
+        config_flow_mod.CONF_EM_BIG_LOAD_ENTITIES: ["sensor.ev_charger_power"],
         config_flow_mod.CONF_EM_INVERTER_SN: "SN1",
         config_flow_mod.CONF_EM_BATTERY_OVERRIDE: True,
         config_flow_mod.CONF_EM_BATTERY_CAPACITY: 6000,
@@ -944,6 +945,9 @@ def test_save_energy_manager_input_with_battery_override(mock_ha_environment):
     assert options_flow._options[config_flow_mod.CONF_EM_P1_ENTITY] == "sensor.p1"
     assert options_flow._options[config_flow_mod.CONF_EM_EXTRA_PV_ENTITIES] == [
         "sensor.solaredge_power"
+    ]
+    assert options_flow._options[config_flow_mod.CONF_EM_BIG_LOAD_ENTITIES] == [
+        "sensor.ev_charger_power"
     ]
     assert options_flow._options[config_flow_mod.CONF_EM_INVERTER_SN] == "SN1"
     assert options_flow._options[config_flow_mod.CONF_EM_BATTERY_OVERRIDE] is True
@@ -968,6 +972,7 @@ def test_save_energy_manager_input_without_battery_override_pops_capacity(
     options_flow._options = {
         config_flow_mod.CONF_EM_BATTERY_CAPACITY: 9999,
         config_flow_mod.CONF_EM_EXTRA_PV_ENTITIES: ["sensor.solaredge_power"],
+        config_flow_mod.CONF_EM_BIG_LOAD_ENTITIES: ["sensor.ev_charger_power"],
         config_flow_mod.CONF_EM_FORECAST_ENTITY: "sensor.forecast",
     }
 
@@ -980,6 +985,7 @@ def test_save_energy_manager_input_without_battery_override_pops_capacity(
 
     assert config_flow_mod.CONF_EM_BATTERY_CAPACITY not in options_flow._options
     assert config_flow_mod.CONF_EM_EXTRA_PV_ENTITIES not in options_flow._options
+    assert config_flow_mod.CONF_EM_BIG_LOAD_ENTITIES not in options_flow._options
     assert options_flow._options[config_flow_mod.CONF_EM_BATTERY_OVERRIDE] is False
     assert config_flow_mod.CONF_EM_FORECAST_ENTITY not in options_flow._options
     assert options_flow._options[config_flow_mod.CONF_EM_LOOP_INTERVAL] == 15
@@ -1034,6 +1040,8 @@ async def test_async_step_energy_manager_autoselects_single_sn(
         return_value={"type": "form", "step_id": "energy_manager"}
     )
     options_flow.add_suggested_values_to_schema = MagicMock()
+    # No Energy dashboard settings to fill in.
+    options_flow._dashboard = {}
 
     result = await options_flow.async_step_energy_manager(user_input=None)
 
@@ -1069,6 +1077,7 @@ async def test_async_step_energy_manager_keeps_existing_sn_selection(
         return_value={"type": "form", "step_id": "energy_manager"}
     )
     options_flow.add_suggested_values_to_schema = MagicMock()
+    options_flow._dashboard = {}
 
     await options_flow.async_step_energy_manager(user_input=None)
 

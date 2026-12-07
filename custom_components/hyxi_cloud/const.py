@@ -824,6 +824,7 @@ CONF_EM_ENABLED = "em_enabled"
 CONF_EM_INVERTER_SN = "em_inverter_sn"
 CONF_EM_P1_ENTITY = "em_p1_entity"
 CONF_EM_EXTRA_PV_ENTITIES = "em_extra_pv_entities"
+CONF_EM_BIG_LOAD_ENTITIES = "em_big_load_entities"
 CONF_EM_FORECAST_ENTITY = "em_forecast_entity"
 CONF_EM_BATTERY_OVERRIDE = "em_battery_capacity_override"
 CONF_EM_BATTERY_CAPACITY = "em_battery_capacity_wh"
@@ -920,6 +921,7 @@ EM_OPTION_KEYS = (
     CONF_EM_INVERTER_SN,
     CONF_EM_P1_ENTITY,
     CONF_EM_EXTRA_PV_ENTITIES,
+    CONF_EM_BIG_LOAD_ENTITIES,
     CONF_EM_FORECAST_ENTITY,
     CONF_EM_BATTERY_OVERRIDE,
     CONF_EM_BATTERY_CAPACITY,
@@ -928,6 +930,17 @@ EM_OPTION_KEYS = (
     *EM_TARIFF_OPTION_KEYS,
     *EM_AI_OPTION_KEYS,
 )
+
+
+def large_load_entities(options: Mapping[str, Any]) -> list[str]:
+    """The large loads' power sensors: the Energy Manager's list plus the
+    AI planner's heat pump power sensor, when the planner is on."""
+    entities = list(options.get(CONF_EM_BIG_LOAD_ENTITIES, ()))
+    heat_pump = options.get(CONF_EM_AI_HP_POWER_ENTITY)
+    if options.get(CONF_EM_AI_ENABLED) and heat_pump and heat_pump not in entities:
+        entities.append(heat_pump)
+    return entities
+
 
 # EM parameter defaults (match pyscript values)
 EM_DEFAULTS: dict[str, int | float] = {
