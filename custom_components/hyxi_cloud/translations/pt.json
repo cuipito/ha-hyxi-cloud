@@ -134,6 +134,7 @@
         "data": {
           "em_p1_entity": "Medidor Inteligente P1 (sensor de potência)",
           "em_extra_pv_entities": "Potência dos inversores solares (não este dispositivo)",
+          "em_big_load_entities": "Potência de grandes cargas (carregador VE, bomba de calor)",
           "em_forecast_entity": "Previsão Solar Restante Hoje (opcional)",
           "em_inverter_sn": "Inversor a Controlar",
           "em_battery_capacity_override": "Substituir Capacidade da Bateria",
@@ -146,7 +147,8 @@
         "data_description": {
           "em_extra_pv_entities": "Sensores de potência de inversores solares que este dispositivo não mede, como um SolarEdge. A produção deles é somada ao FV próprio deste dispositivo quando o Gestor de Energia decide se carrega a bateria com energia solar. Utilize sensores que atualizem a cada poucos segundos.",
           "em_tariff_supplier": "Escolha o seu fornecedor para que o Energy Manager leia os seus preços dinâmicos de eletricidade. Mantenha \"No dynamic prices\" num contrato de preço fixo.",
-          "em_ai_enabled": "Um modelo de IA planeia a bateria, a bomba de calor e as cargas grandes com base em preços, previsão solar e temperaturas. Os dados vão para o modelo que escolher a seguir."
+          "em_ai_enabled": "Um modelo de IA planeia a bateria, a bomba de calor e as cargas grandes com base em preços, previsão solar e temperaturas. Os dados vão para o modelo que escolher a seguir.",
+          "em_big_load_entities": "Sensores de potência de grandes cargas, como um carregador de veículo elétrico ou uma bomba de calor. O Gestor de Energia não descarrega a bateria nelas: enquanto uma está a funcionar e a energia solar não a cobre, a bateria cobre apenas o resto da casa, e a assistência da bateria em carga elevada exclui-as. Utilize sensores que atualizam a cada poucos segundos."
         }
       },
       "em_tariff_source": {

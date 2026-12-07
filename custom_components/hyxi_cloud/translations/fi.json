@@ -134,6 +134,7 @@
         "data": {
           "em_p1_entity": "P1-älymittari (tehoanturi)",
           "em_extra_pv_entities": "Aurinkoinvertterien teho (ei tämä laite)",
+          "em_big_load_entities": "Suurten kuormien teho (sähköauton laturi, lämpöpumppu)",
           "em_forecast_entity": "Tämän päivän jäljellä oleva aurinkoennuste (valinnainen)",
           "em_inverter_sn": "Ohjattava invertteri",
           "em_battery_capacity_override": "Ohita akun kapasiteetti",
@@ -146,7 +147,8 @@
         "data_description": {
           "em_extra_pv_entities": "Niiden aurinkoinvertterien tehoanturit, joita tämä laite ei mittaa, kuten SolarEdge. Niiden tuotto lisätään tämän laitteen omaan aurinkotuotantoon, kun Energianhallinta päättää, ladataanko akkua aurinkosähköllä. Käytä antureita, jotka päivittyvät muutaman sekunnin välein.",
           "em_tariff_supplier": "Valitse sähkönmyyjäsi, jotta Energy Manager voi lukea dynaamiset sähkönhintasi. Pidä \"No dynamic prices\" kiinteähintaisessa sopimuksessa.",
-          "em_ai_enabled": "Tekoälymalli suunnittelee akun, lämpöpumpun ja suuret kuormat hintojen, aurinkoennusteen ja lämpötilojen perusteella. Tiedot lähetetään seuraavaksi valitsemallesi mallille."
+          "em_ai_enabled": "Tekoälymalli suunnittelee akun, lämpöpumpun ja suuret kuormat hintojen, aurinkoennusteen ja lämpötilojen perusteella. Tiedot lähetetään seuraavaksi valitsemallesi mallille.",
+          "em_big_load_entities": "Suurten kuormien, kuten sähköauton laturin tai lämpöpumpun, tehoanturit. Energianhallinta ei pura akkua niihin: kun jokin niistä on käynnissä eikä aurinko kata sitä, akku kattaa vain muun talon kulutuksen, ja suuren kuorman akkutuki jättää ne huomiotta. Käytä antureita, jotka päivittyvät muutaman sekunnin välein."
         }
       },
       "em_tariff_source": {

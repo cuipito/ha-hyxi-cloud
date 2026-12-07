@@ -134,6 +134,7 @@
         "data": {
           "em_p1_entity": "Chytrý měřič P1 (senzor výkonu)",
           "em_extra_pv_entities": "Výkon solárních střídačů (mimo toto zařízení)",
+          "em_big_load_entities": "Výkon velkých spotřebičů (nabíječka EV, tepelné čerpadlo)",
           "em_forecast_entity": "Zbývající solární předpověď dnes (volitelné)",
           "em_inverter_sn": "Měnič k ovládání",
           "em_battery_capacity_override": "Přepsat kapacitu baterie",
@@ -146,7 +147,8 @@
         "data_description": {
           "em_extra_pv_entities": "Senzory výkonu solárních střídačů, které toto zařízení neměří, například SolarEdge. Jejich výkon se přičte k vlastní FV výrobě tohoto zařízení, když Energetický manažer rozhoduje, zda nabíjet baterii ze slunce. Použijte senzory, které se aktualizují každých několik sekund.",
           "em_tariff_supplier": "Vyberte svého dodavatele, aby Energy Manager mohl číst vaše dynamické ceny elektřiny. U smlouvy s pevnou cenou ponechte \"No dynamic prices\".",
-          "em_ai_enabled": "AI model naplánuje baterii, tepelné čerpadlo a velké spotřebiče podle cen, solární předpovědi a teplot. Data jdou do modelu, který zvolíte dále."
+          "em_ai_enabled": "AI model naplánuje baterii, tepelné čerpadlo a velké spotřebiče podle cen, solární předpovědi a teplot. Data jdou do modelu, který zvolíte dále.",
+          "em_big_load_entities": "Senzory výkonu velkých spotřebičů, jako je nabíječka elektromobilu nebo tepelné čerpadlo. Správce energie do nich nevybíjí baterii: dokud některý běží a slunce ho nepokryje, baterie kryje jen zbytek domu a podpora baterie při vysoké zátěži je nezapočítává. Použijte senzory, které se aktualizují každých pár sekund."
         }
       },
       "em_tariff_source": {
