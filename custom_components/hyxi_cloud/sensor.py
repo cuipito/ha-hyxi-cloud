@@ -59,6 +59,7 @@ from .entity import (
     via_device_id,
     via_device_link,
 )
+from .tariff_entities import tariff_sensors
 
 if TYPE_CHECKING:
     from .coordinator import HyxiConfigEntry, HyxiDataUpdateCoordinator
@@ -1598,6 +1599,7 @@ def _em_sensors(entry, coordinator) -> list[SensorEntity]:
                 state_class=SensorStateClass.MEASUREMENT,
             ),
         ),
+        *tariff_sensors(coordinator, em_sn, em_device_info),
     ]
 
 
