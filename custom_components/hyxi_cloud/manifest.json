@@ -1,7 +1,7 @@
 {
   "domain": "hyxi_cloud",
   "name": "HYXI",
-  "after_dependencies": ["cloud", "modbus"],
+  "after_dependencies": ["cloud", "energy", "modbus", "recorder"],
   "codeowners": [
     "@Veldkornet"
   ],
