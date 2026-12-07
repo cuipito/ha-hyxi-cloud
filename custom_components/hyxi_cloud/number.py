@@ -15,6 +15,7 @@ from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from hyxi_cloud_api import HyxiApiClient
 
+from .ai_entities import planner_of
 from .const import (
     AVG_NIGHT_CONSUMPTION_MAX,
     AVG_NIGHT_CONSUMPTION_MIN,
@@ -264,7 +265,7 @@ class EMNumberDef(NamedTuple):
     """Definition for an Energy Manager number entity."""
 
     key: str
-    unit: str
+    unit: str | None
     min_val: float
     max_val: float
     step: float
@@ -302,6 +303,14 @@ EM_NUMBER_DEFS: list[EMNumberDef] = [
     EMNumberDef("p1_smoothing_period", "s", 1, 300, 1, "mdi:chart-timeline-variant"),
     EMNumberDef("max_grid_export", "W", 0, 10000, 100, _ICON_TRANSMISSION_TOWER_EXPORT),
 ]
+
+
+# Created only when the Energy Manager's AI planner is on; the target
+# temperature only with a heat pump thermostat.
+EM_AI_COMFORT = EMNumberDef("ai_comfort", None, 0, 10, 1, "mdi:sofa-outline")
+EM_AI_TARGET_TEMPERATURE = EMNumberDef(
+    "ai_target_temperature", "°C", 5, 30, 0.5, "mdi:home-thermometer-outline"
+)
 
 
 async def async_setup_entry(
@@ -416,6 +425,13 @@ def _build_em_numbers(
         if numdef.key == "max_grid_export" and not em_is_single_phase:
             continue
         entities.append(EMParameterNumber(coordinator, em_sn, numdef))
+    planner = planner_of(coordinator)
+    if planner is not None:
+        entities.append(EMParameterNumber(coordinator, em_sn, EM_AI_COMFORT))
+        if planner.has_heat_pump:
+            entities.append(
+                EMParameterNumber(coordinator, em_sn, EM_AI_TARGET_TEMPERATURE)
+            )
     return entities
 
 
